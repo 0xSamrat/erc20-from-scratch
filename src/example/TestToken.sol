@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: SEE LICENSE IN LICENSE
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.20;
 
 import {ERC20Base} from "../abstract/ERC20Base.sol";
 import {IERC20} from "../interface/IERC20.sol";
@@ -9,5 +9,5 @@ contract TestToken is ERC20Base {
         _mint(msg.sender, 1e18);
     }
 
-    
+
 }

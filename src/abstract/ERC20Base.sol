@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity ^0.8.20;
 
 import {IERC20} from "../interface/IERC20.sol";
 import {Context} from "./Context.sol";
@@ -9,8 +9,8 @@ import {Context} from "./Context.sol";
  error ERC20InvalidReciver(address receiver);
  error ERC20InvalidApproval(address from, uint requested, uint256 available);
 
- event Transfer(address indexed from, address indexed to, uint256 amount);
- event Approval(address indexed owner, address indexed spender, uint256 amount);
+//  event Transfer(address indexed from, address indexed to, uint256 amount);
+//  event Approval(address indexed owner, address indexed spender, uint256 amount);
 
 abstract contract ERC20Base is IERC20, Context {
 
@@ -35,7 +35,7 @@ abstract contract ERC20Base is IERC20, Context {
         return _symbol;
     }
 
-    function decimal() public pure virtual returns(uint256) {
+    function decimals() public pure virtual returns(uint256) {
         return 1e18;
     }
 
@@ -60,19 +60,19 @@ abstract contract ERC20Base is IERC20, Context {
     }
 /**
  *  @dev TransferFrom means from is some who give me the permission to move his/her money on the behalf of them. 
- *  _spentAllowance checks does the spender(msg.owner) has the authoroity to pay in the behalf of owner.
+ *  _spendAllowance checks does the spender(msg.owner) has the authoroity to pay in the behalf of owner.
 
 */
     function transferFrom(address from, address to, uint256 amount) public virtual returns(bool) { 
         address spender = _msgSender();
-        _spentAllowance(from, spender, amount);
+        _spendAllowance(from, spender, amount);
         _transfer(from, to, amount);
         return true;
 
     }
 
-    function allowence(address owner, address spender) public view virtual returns(uint256) {
-      return _allowence(owner, spender);
+    function allowance(address owner, address spender) public view virtual returns(uint256) {
+      return _allowance(owner, spender);
     }
 
     function _transfer(address from, address to, uint256 amount) internal virtual {
@@ -84,10 +84,6 @@ abstract contract ERC20Base is IERC20, Context {
             revert ERC20InvalidReciver(to);
         }
         _update(from, to, amount);
-
-        emit Transfer(from, to, amount);
-
-
     }
 
 
@@ -153,20 +149,20 @@ abstract contract ERC20Base is IERC20, Context {
         }
     }
 
-     function _allowence(address owner, address spender) internal view virtual returns(uint256) {
+     function _allowance(address owner, address spender) internal view virtual returns(uint256) {
         return _allowances[owner][spender];
     }
 
-    function _spentAllowance(address owner, address spender, uint256 amount) internal virtual {
-        uint256 currentAllowence = allowence(owner, spender);
+    function _spendAllowance(address owner, address spender, uint256 amount) internal virtual {
+        uint256 currentallowance = allowance(owner, spender);
 
-        if (currentAllowence < type(uint256).max) {
-            if (currentAllowence < amount) {
-                revert ERC20InvalidApproval(owner, amount, currentAllowence);
+        if (currentallowance < type(uint256).max) {
+            if (currentallowance < amount) {
+                revert ERC20InvalidApproval(owner, amount, currentallowance);
             }
             
             unchecked {
-                _approve(owner, spender, currentAllowence - amount, false);
+                _approve(owner, spender, currentallowance - amount, false);
             }
         }
     }
