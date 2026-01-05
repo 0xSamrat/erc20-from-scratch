@@ -14,12 +14,16 @@ contract ERC20BasicTest is Test {
         token = new TestToken();
     }
 
-    // function test_transfer_emitSignal() public {
-    //     vm.recordLogs();
+    /** 
+     * @dev check mint happend
+     * catches constructor bugs early
+     */
 
-    //     vm.Log[] memory log = vm.getRecordedLogs();
+   function test_initialSupplyAssignDeveloper() public {
+    uint256 supply = token.totalSupply();
+    uint256 balance = token.balanceOf(address(this));
 
-        
-    // }
+    assertEq(supply, balance);
+   }
 }
 
