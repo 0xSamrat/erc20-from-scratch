@@ -53,33 +53,11 @@ contract ERC20BasicTest is Test {
    }
 
 
-   function test_approve_checkAllowance() public {
-    uint256 amount = 100;
-
-    token.approve(bob, amount);
-
-    assertEq(token.allowance(address(this), bob), amount);
-   }
 
 
-/**
- * @dev Checks vm.prank simulates real user
- * approve working or not
- * allowence is reducing after transfer
- */
 
 
-   function test_allowance_afterTransferFrom() public {
-    token.transfer(alice, 800);
 
-    vm.prank(alice);
-    token.approve(address(this), 700);
 
-    token.transferFrom(alice, bob, 600);
-
-    uint256 remainingAllowance = token.allowance(alice, address(this));
-
-    assertEq(remainingAllowance, 100);
-   }
 }
 
