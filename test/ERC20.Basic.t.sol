@@ -26,11 +26,11 @@ contract ERC20BasicTest is Test {
     assertEq(supply, balance);
    }
 
+
    /**
     * @dev testing happy path of a transaction. 
     * It tests the transfer function working correctly or not
     */
-
    function test_transfer_moveBalance() public {
     uint256 amount = 100;
     token.transfer(alice,amount);
@@ -41,6 +41,15 @@ contract ERC20BasicTest is Test {
         token.balanceOf(address(this)),
          (token.totalSupply() - amount));
 
+   }
+
+   /**
+    * @dev Testing ERC20's transfer revert when send token to zero address
+    */
+
+   function test_transferToZeroRevert() public {
+    vm.expectRevert();
+    token.transfer(address(0), 10);
    }
 }
 
