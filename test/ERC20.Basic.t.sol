@@ -51,5 +51,14 @@ contract ERC20BasicTest is Test {
     vm.expectRevert();
     token.transfer(address(0), 10);
    }
+
+
+   function test_approve_checkAllowance() public {
+    uint256 amount = 100;
+
+    token.approve(bob, amount);
+
+    assertEq(token.allowance(address(this), bob), amount);
+   }
 }
 
